@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(to right,#4facfe,#00f2fe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:linear-gradient(135deg,#36d1dc,#5b86e5);
+padding:30px;
+border-radius:10px;
+text-align:center;
+width:350px;
+color:white;
+}
+
+input{
+padding:10px;
+width:70%;
+border:none;
+border-radius:5px;
+}
+
+button{
+padding:10px;
+background:#007BFF;
+border:none;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.weather-icon{
+width:80px;
+}
+
+.temp{
+font-size:40px;
+margin:10px;
+}
+
+.cards{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+}
+
+.card{
+background:white;
+color:black;
+padding:10px;
+border-radius:5px;
+width:30%;
+font-size:14px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Weather App</h2>
+
+<input type="text" id="city" placeholder="Enter city">
+
+<button onclick="getWeather()">Get Weather</button>
+
+<div id="result">
+
+<img id="icon" class="weather-icon">
+
+<div class="temp" id="temp"></div>
+
+<p id="desc"></p>
+
+<div class="cards">
+
+<div class="card">
+Feels like<br>
+<span id="feels"></span>
+</div>
+
+<div class="card">
+Humidity<br>
+<span id="humidity"></span>
+</div>
+
+<div class="card">
+Wind speed<br>
+<span id="wind"></span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let apiKey="6047e2265fe0aa321e9589447ce0a501";
+
+async function getWeather(){
+
+let city=document.getElementById("city").value;
+
+let url=`https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`;
+
+let response=await fetch(url);
+
+let data=await response.json();
+
+document.getElementById("temp").innerHTML=data.main.temp+"°C";
+
+document.getElementById("desc").innerHTML=data.weather[0].description;
+
+document.getElementById("feels").innerHTML=data.main.feels_like+"°C";
+
+document.getElementById("humidity").innerHTML=data.main.humidity+"%";
+
+document.getElementById("wind").innerHTML=data.wind.speed+" m/s";
+
+let icon=data.weather[0].icon;
+
+document.getElementById("icon").src=
+`https://openweathermap.org/img/wn/${icon}@2x.png`;
+
+}
+
+</script>
+
+</body>
+</html>
